@@ -10,11 +10,13 @@ asect  0x00
 ldi r1, a
 ld r1, r1
 
-
 if 
 tst r1 
 is mi 
 neg r1
+ldi r0, ans
+st r0, r1
+else 
 ldi r0, ans
 st r0, r1
 fi
@@ -34,7 +36,7 @@ fi
 # ---------------------------------------------------------------------
 
 INPUTS>
-a:    dc  -18   # replace -18 by your choice of integers for testing
+a:    dc  18   # replace -18 by your choice of integers for testing
 ENDINPUTS>
 
 ans:  ds 1      # one byte reserved for the result
