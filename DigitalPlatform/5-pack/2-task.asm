@@ -6,31 +6,32 @@ asect  0x00
 # No dc or ds pseudo-instructions
 # Do not include a halt instruction: that has been done already (below)
 # ---------------------------------------------------------------------
-ldi r1, a
-ld r1, r1
-
-ldi r2, b
-ld r2, r2
+	ldi r0, ans
+	
+	ldi r1, a
+	ld r1, r1
+	
+	ldi r2, b
+	ld r2, r2
 
 if 
-cmp r1, r2
+	cmp r1, r2
 is gt
-move r1, r3
+	move r1, r3
 else 
-move r2, r3
+	move r2, r3
 fi
 
-ldi r1, c
-ld r1, r1
+	ldi r1, c
+	ld r1, r1
 
-ldi r0, ans
 
 if 
-cmp r1, r3
+	cmp r1, r3
 is gt
-st r0, r1
+	st r0, r1
 else 
-st r0, r3
+	st r0, r3
 fi
 
 

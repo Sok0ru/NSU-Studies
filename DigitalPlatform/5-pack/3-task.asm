@@ -7,37 +7,34 @@ asect  0x00
 # Do not include a halt instruction: that has been done already (below)
 # ---------------------------------------------------------------------
 
-ldi r0, a
-ld r0, r0
-
-ldi r1, b
-ld r1, r1
-
+	ldi r2, a
+	ld r2, r2
+	
+	ldi r1, b
+	ld r1, r1
+	
+	ldi r0, ans
+	
 if 
-cmp r1, r0
+	cmp r1, r2
 is eq
-ldi r0, ans
-ldi r3, y
-ld r3, r3
-st r0, r3
-halt
+	ldi r3, y
+	ld r3, r3
+	halt
 fi
 
 if 
-cmp r1, r0
+	cmp r1, r2
 is gt
-ldi r0, ans
-ldi r3, x
-ld r3, r3
-st r0, r3
-
+	ldi r3, x
+	ld r3, r3
+	
 else
-ldi r0, ans
-ldi r3, z
-ld r3, r3
-st r0, r3
+	ldi r3, z
+	ld r3, r3
 fi
-
+	
+	st r0, r3	
 
 # =================================
 # LEAVE THIS PART OF THE FILE ALONE

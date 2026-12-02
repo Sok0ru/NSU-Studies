@@ -6,51 +6,46 @@ asect  0x00
 # No dc or ds pseudo-instructions
 # Do not include a halt instruction: that has been done already (below)
 # ---------------------------------------------------------------------
-ldi r1, a
-ld r1, r1
-
-ldi r0, 0
-ldi r2, 1
-ldi r3, 2
-
+	ldi r1, a
+	ld r1, r1
+	
+	ldi r0, 0
+	ldi r2, 1
+	ldi r3, 2
+	
 if 
-cmp r1, r0
+	cmp r1, r0
 is eq
-ldi r2, x
-ld r2, r2
-
-not r2
-ldi r0, ans
-st r0, r2
+	ldi r2, x
+	ld r2, r2
+	not r2
+	ldi r0, ans
 fi
 
 if 
-cmp r1, r2
+	cmp r1, r2	
 is eq
-ldi r2, x
-ld r2, r2
-ldi r3, y
-ld r3, r3
-
-add r3, r2
-ldi r0, ans
-st r0, r2
+	ldi r2, x
+	ld r2, r2
+	ldi r3, y
+	ld r3, r3
+	
+	add r3, r2
+	ldi r0, ans
 fi
 
 if 
-cmp r1, r3
+	cmp r1, r3
 is eq
-ldi r2, z
-ld r2, r2
-ldi r3, y
-ld r3, r3
-
-sub r3, r2
-ldi r0, ans
-st r0, r2
+	ldi r2, z
+	ld r2, r2
+	ldi r3, y
+	ld r3, r3
+	
+	sub r3, r2
+	ldi r0, ans
 fi
-
-
+	st r0, r2
 
 # =================================
 # LEAVE THIS PART OF THE FILE ALONE
@@ -67,7 +62,7 @@ fi
 # ---------------------------------------------------------------------
 
 INPUTS>
-a:    dc 1   # replace these three numbers
+a:    dc 2   # replace these three numbers
 x:    dc 5     # by your choice of integers
 y:    dc 3     #  for testing purposes
 z:    dc 7

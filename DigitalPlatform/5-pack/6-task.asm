@@ -19,14 +19,14 @@ ld r2, r2
 move r2, r3
 add r2, r3
 
+ldi r0, ans
+
 if 
 cmp r0, r3
 is mi
-ldi r0, ans
 add r1, r2
 st r0, r2
 else 
-ldi r0, ans
 ldi r1, z
 ld r1, r1
 sub r2, r1

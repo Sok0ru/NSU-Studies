@@ -14,37 +14,24 @@ ld r2, r2
 
 ldi r3, 5
 
-add r1, r3
-
-if 
-cmp r3, r2
-is eq
 ldi r0, ans
 
-move r1, r2
-add r1, r2
-add r1, r2
-st r0, r2
-fi
+add r1, r3
+
 
 if 
 cmp r2, r3
-is mi
-ldi r0, ans
-
+is le
 move r1, r2
 add r1, r2
 add r1, r2
 st r0, r2
 
 else 
-ldi r0, ans
 ldi r1, z
 ld r1, r1
-ldi r2, y
-ld r2, r2
-
 ldi r3, 7
+
 add r3, r1
 add r2, r2
 sub r1, r2
@@ -67,7 +54,7 @@ fi
 
 INPUT>
 x:    dc 1    # replace these three numbers
-y:    dc 6     # by your choice of integers
+y:    dc 60     # by your choice of integers
 z:    dc 5     #  for testing purposes
 ENDINPUTS>
 

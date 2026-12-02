@@ -7,20 +7,16 @@ asect  0x00
 # Do not include a halt instruction: that has been done already (below)
 # ---------------------------------------------------------------------
 
-ldi r1, a
-ld r1, r1
+	ldi r1, a
+	ld r1, r1
+	ldi r0, ans
 
 if 
-tst r1 
+	tst r1 
 is mi 
-neg r1
-ldi r0, ans
-st r0, r1
-else 
-ldi r0, ans
-st r0, r1
+	neg r1
 fi
-
+	st r0, r1
 # =================================
 # LEAVE THIS PART OF THE FILE ALONE
 # Do not change the next two instructions: they must be the last two
@@ -36,7 +32,7 @@ fi
 # ---------------------------------------------------------------------
 
 INPUTS>
-a:    dc  18   # replace -18 by your choice of integers for testing
+a:    dc  -18   # replace -18 by your choice of integers for testing
 ENDINPUTS>
 
 ans:  ds 1      # one byte reserved for the result
