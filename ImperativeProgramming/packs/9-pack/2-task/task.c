@@ -36,7 +36,7 @@ void merge_sort(int left, int right)
         nums[pos] = buffer[pos];
 }
 
-int main(void)
+int main()
 {
     freopen("input.txt", "rb", stdin);
     freopen("output.txt", "wb", stdout);

@@ -4,18 +4,18 @@
 
 typedef struct Node
 {
-    struct Node *prev, *next;
     double value;
+    struct Node *prev, *next;
 } Node;
 
 Node *getNode(double *value)
 {
-    return (Node *)((char *)value - offsetof(Node, value));
+    return (Node *)value;
 }
 
 double *initList()
 {
-    Node *sub_node = malloc(sizeof(Node));
+    Node *sub_node = (Node *)malloc(sizeof(Node));
 
     sub_node->next = sub_node;
     sub_node->prev = sub_node;
@@ -31,7 +31,7 @@ double *getNext(double *curr)
 double *addAfter(double *where, double value)
 {
     Node *curr = getNode(where);
-    Node *new = malloc(sizeof(Node));
+    Node *new = (Node *)malloc(sizeof(Node));
 
     new->value = value;
     new->prev = curr;
